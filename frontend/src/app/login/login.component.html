@@ -1,0 +1,22 @@
+<p>login works!</p>
+<h2>Login</h2>
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit($event)">
+  <div>
+    <label>Username</label>
+    <input formControlName="username" placeholder="Enter username" />
+    <div *ngIf="submitted && loginForm.get('username')?.invalid" style="color: red;">
+      Username is required.
+    </div>
+  </div>
+
+  <div>
+    <label>Password</label>
+    <input type="password" formControlName="password" placeholder="Enter password" />
+    <div *ngIf="submitted && loginForm.get('password')?.invalid" style="color: red;">
+      Password is required.
+    </div>
+  </div>
+
+  <button type="submit">Login</button>
+</form>
