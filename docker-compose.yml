@@ -1,7 +1,7 @@
 services:
   discovery-service:
     build:
-      context: ../fullstack/discovery-service
+      context: ./Backend_MicroServices/discovery-service
     ports:
       - "8761:8761"
     networks:
@@ -9,7 +9,7 @@ services:
 
   api-gateway:
     build:
-      context: ../fullstack/api-gateway
+      context: ./Backend_MicroServices/api-gateway
     ports:
       - "8080:8080"
     environment:
@@ -21,7 +21,7 @@ services:
 
   auth-service:
     build:
-      context: ../fullstack/auth-service
+      context: ./Backend_MicroServices/auth-service
     ports:
       - "8081:8081"
     environment:
@@ -37,7 +37,7 @@ services:
 
   employee-service:
     build:
-      context: ../fullstack/employee-service
+      context: ./Backend_MicroServices/employee-service
     ports:
       - "8082:8082"
     environment:
@@ -53,7 +53,7 @@ services:
 
   employee-ui:
     build:
-      context: /mnt/c/Users/tarun/OneDrive/Desktop/demo1/frontend
+      context: ./frontend
     ports:
       - "4200:80"
     depends_on:
